@@ -51,10 +51,7 @@ class DatabaseSeeder extends Seeder
 
         // ── Membership Plans ─────────────────────────────────────────────
         $plans = [
-            ['name' => 'Bulanan',   'duration_months' => 1,  'price' => 90000,   'description' => 'Paket membership 1 bulan'],
-            ['name' => '3 Bulan',   'duration_months' => 3,  'price' => 240000,  'description' => 'Paket membership 3 bulan'],
-            ['name' => '6 Bulan',   'duration_months' => 6,  'price' => 450000,  'description' => 'Paket membership 6 bulan'],
-            ['name' => 'Tahunan',   'duration_months' => 12, 'price' => 800000,  'description' => 'Paket membership 1 tahun'],
+            ['name' => 'Bulanan',   'duration_months' => 1,  'price' => 80000,   'description' => 'Paket membership 1 bulan'],
         ];
 
         foreach ($plans as $plan) {

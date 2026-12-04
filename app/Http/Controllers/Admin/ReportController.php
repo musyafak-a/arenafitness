@@ -127,6 +127,51 @@ class ReportController extends Controller
         $detailMonthInput = (string) $request->query('detail_month', now()->format('Y-m'));
         $detailMonth      = preg_match('/^\d{4}-\d{2}$/', $detailMonthInput) ? Carbon::createFromFormat('Y-m', $detailMonthInput)->startOfMonth() : now()->startOfMonth();
 
+        $indonesianMonths = [
+            1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
+            5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
+            9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember'
+        ];
+
+        $endMonth = now()->copy()->endOfYear()->startOfMonth();
+        $startMonth = now()->copy()->subMonths(24)->startOfMonth();
+
+        $earliestDates = array_filter([
+            $cashierTransactions->min('transaction_at')?->toDateString(),
+            $expenseRecords->min('expense_date')?->toDateString(),
+            $checkinRecords->min('checked_in_at')?->toDateString(),
+        ]);
+        if (! empty($earliestDates)) {
+            $earliestDataDate = Carbon::parse(min($earliestDates))->startOfMonth();
+            if ($earliestDataDate->lt($startMonth)) {
+                $startMonth = $earliestDataDate;
+            }
+        }
+
+        $availableReportMonths = collect();
+        $curr = $endMonth->copy();
+        while ($curr->gte($startMonth)) {
+            $val = $curr->format('Y-m');
+            $label = ($indonesianMonths[$curr->month] ?? $curr->format('F')) . ' ' . $curr->year;
+            if ($curr->isCurrentMonth()) {
+                $label .= ' (Bulan Ini)';
+            }
+            $availableReportMonths->push([
+                'value' => $val,
+                'label' => $label,
+            ]);
+            $curr->subMonth();
+        }
+
+        if (! $availableReportMonths->contains('value', $detailMonth->format('Y-m'))) {
+            $val = $detailMonth->format('Y-m');
+            $label = ($indonesianMonths[$detailMonth->month] ?? $detailMonth->format('F')) . ' ' . $detailMonth->year;
+            $availableReportMonths->prepend([
+                'value' => $val,
+                'label' => $label,
+            ]);
+        }
+
         $detailFrom = $request->filled('detail_from') ? Carbon::parse($request->query('detail_from'))->startOfDay() : $detailMonth->copy()->startOfMonth();
         $detailTo   = $request->filled('detail_to') ? Carbon::parse($request->query('detail_to'))->endOfDay() : $detailMonth->copy()->endOfMonth();
 
@@ -505,6 +550,7 @@ class ReportController extends Controller
             'dailyTrainingStats'      => $dailyTrainingStats,
             'membershipReportSummary' => $membershipReportSummary,
             'reportCatalog'           => $reportCatalog,
+            'availableReportMonths'   => $availableReportMonths,
             'detailFilterMonth'       => $detailMonth->format('Y-m'),
             'detailFilterLabel'       => $reportDateLabel,
             'visitorDailyRows'        => $visitorDailyRows,

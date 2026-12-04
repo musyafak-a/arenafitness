@@ -151,7 +151,7 @@ class MemberController extends Controller
             'membership_plan_id' => $plan?->id,
             'start_date'         => $joinedAt,
             'end_date'           => $expiresAt,
-            'amount_paid'        => $plan?->price ?? 90000,
+            'amount_paid'        => $plan?->price ?? 80000,
             'payment_method'     => $validated['payment_method'],
             'status'             => 'active',
         ]);
@@ -164,8 +164,8 @@ class MemberController extends Controller
             'type'               => Transaction::TYPE_MEMBERSHIP,
             'customer_name'      => $member->full_name,
             'description'        => 'Pendaftaran Member Baru (1 Bulan)',
-            'amount'             => $plan?->price ?? 90000,
-            'paid_amount'        => $plan?->price ?? 90000,
+            'amount'             => $plan?->price ?? 80000,
+            'paid_amount'        => $plan?->price ?? 80000,
             'change_amount'      => 0,
             'payment_method'     => $validated['payment_method'],
             'payment_status'     => 'verified',
@@ -213,7 +213,7 @@ class MemberController extends Controller
             $data['expires_at'] = $newExpiresAt;
 
             $plan = MembershipPlan::where('duration_months', $months)->first();
-            $amount = $plan ? $plan->price : ($months * 90000);
+            $amount = $plan ? $plan->price : ($months * 80000);
 
             MembershipSubscription::create([
                 'member_id'          => $member->id,

@@ -374,7 +374,7 @@ class TransactionController extends Controller
             'username'       => ['required', 'string', 'max:255', 'unique:users,login'],
             'password'       => ['required', 'string', 'min:8'],
             'payment_method' => ['required', 'in:cash,qris'],
-            'duration'       => ['required', 'integer', 'in:1,3,6,12'],
+            'duration'       => ['required', 'integer', 'in:1'],
             'payment_amount' => ['nullable', 'integer', 'min:1'],
             'paid_amount'    => ['nullable', 'integer', 'min:0'],
             'notes'          => ['nullable', 'string'],
@@ -383,7 +383,7 @@ class TransactionController extends Controller
         $joinedAt = now()->startOfDay();
         $durationMonths = (int) $validated['duration'];
         $plan = MembershipPlan::where('duration_months', $durationMonths)->first();
-        $defaultPrice = $plan ? $plan->price : ($durationMonths * 90000);
+        $defaultPrice = $plan ? $plan->price : ($durationMonths * 80000);
         $amount = (int) ($validated['payment_amount'] ?? $defaultPrice);
         $paymentStatus = $validated['payment_method'] === 'cash' ? 'verified' : 'pending';
         $paidAmount = $validated['payment_method'] === 'qris'

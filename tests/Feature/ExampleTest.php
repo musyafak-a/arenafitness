@@ -14,7 +14,7 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        $response->assertRedirect(route('login'));
+        $response->assertRedirect(route('member.company-profile'));
     }
 
     public function test_the_login_portal_returns_a_successful_response(): void

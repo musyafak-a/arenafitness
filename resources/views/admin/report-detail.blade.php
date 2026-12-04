@@ -69,7 +69,8 @@
         }
 
         .report-detail-page .btn,
-        .report-detail-page .form-control {
+        .report-detail-page .form-control,
+        .report-detail-page .form-select {
             min-height: 44px;
         }
 
@@ -122,7 +123,13 @@
                             <input type="hidden" name="detail_section" id="detail_section_input" value="{{ $activeSection }}">
                             <label class="form-label fw-semibold small mb-2" for="detail_report_month">Bulan laporan</label>
                             <div class="input-group mb-3">
-                                <input id="detail_report_month" type="month" name="detail_month" class="form-control" value="{{ $detailFilterMonth }}">
+                                <select id="detail_report_month" name="detail_month" class="form-select" onchange="this.form.submit()">
+                                    @foreach ($availableReportMonths as $monthOption)
+                                        <option value="{{ $monthOption['value'] }}" @selected($monthOption['value'] === $detailFilterMonth)>
+                                            {{ $monthOption['label'] }}
+                                        </option>
+                                    @endforeach
+                                </select>
                                 <button type="submit" class="btn btn-dark fw-semibold px-4">Tampilkan</button>
                             </div>
                         </form>

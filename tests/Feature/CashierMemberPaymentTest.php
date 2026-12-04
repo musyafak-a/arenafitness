@@ -20,7 +20,7 @@ class CashierMemberPaymentTest extends TestCase
         MembershipPlan::query()->create([
             'name' => 'Bulanan',
             'duration_months' => 1,
-            'price' => 90000,
+            'price' => 80000,
         ]);
 
         $member = Member::query()->create([
@@ -36,7 +36,7 @@ class CashierMemberPaymentTest extends TestCase
             ],
         ])->post(route('cashier.member-payments.store'), [
             'member_id' => $member->id,
-            'amount' => 90000,
+            'amount' => 80000,
             'paid_amount' => 100000,
             'payment_method' => 'cash',
             'notes' => 'Renew lebih awal',
@@ -65,7 +65,7 @@ class CashierMemberPaymentTest extends TestCase
         MembershipPlan::query()->create([
             'name' => 'Bulanan',
             'duration_months' => 1,
-            'price' => 90000,
+            'price' => 80000,
         ]);
 
         $member = Member::query()->create([
@@ -80,8 +80,8 @@ class CashierMemberPaymentTest extends TestCase
             'customer_name' => $member->full_name,
             'type' => Transaction::TYPE_MEMBERSHIP,
             'description' => 'Perpanjangan Membership',
-            'amount' => 90000,
-            'paid_amount' => 90000,
+            'amount' => 80000,
+            'paid_amount' => 80000,
             'payment_method' => 'qris',
             'payment_status' => 'pending',
             'transaction_at' => Carbon::now(),

@@ -92,8 +92,8 @@
 
                     <div class="col-12 col-lg-4">
                         <label class="form-label fw-semibold">Nominal</label>
-                        <input name="amount_display" type="text" class="form-control" value="Rp90.000" readonly>
-                        <input name="amount" type="hidden" value="90000">
+                        <input name="amount_display" type="text" class="form-control" value="Rp80.000" readonly>
+                        <input name="amount" type="hidden" value="80000">
                         <div class="form-text text-white-50">Biaya membership 1 bulan sudah pakem.</div>
                     </div>
 
@@ -113,7 +113,7 @@
 
                     <div class="col-12 col-lg-4">
                         <label class="form-label fw-semibold">Uang diterima</label>
-                        <input name="paid_amount" type="number" min="0" class="form-control @error('paid_amount') is-invalid @enderror" value="{{ old('paid_amount', 90000) }}" data-cash-paid data-cash-total="90000" required>
+                        <input name="paid_amount" type="number" min="0" class="form-control @error('paid_amount') is-invalid @enderror" value="{{ old('paid_amount', 80000) }}" data-cash-paid data-cash-total="80000" required>
                         <div class="form-text text-white-50">Kembalian: <strong data-cash-change>Rp0</strong></div>
                         @error('paid_amount')
                             <div class="invalid-feedback d-block">{{ $message }}</div>

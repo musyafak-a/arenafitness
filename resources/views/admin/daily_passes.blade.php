@@ -62,7 +62,7 @@
                                     </span>
                                 </td>
                                 <td class="fw-bold text-white">
-                                    Rp{{ number_format($dailyPass->transactions->first()?->amount ?? 30000, 0, ',', '.') }}
+                                    Rp{{ number_format($dailyPass->transactions->first()?->amount ?? 10000, 0, ',', '.') }}
                                 </td>
                                 <td>
                                     <div class="small">{{ $dailyPass->visit_at ? $dailyPass->visit_at->format('d M Y') : '-' }}</div>

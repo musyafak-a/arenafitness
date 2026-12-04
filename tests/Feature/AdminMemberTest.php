@@ -18,7 +18,7 @@ class AdminMemberTest extends TestCase
         MembershipPlan::query()->create([
             'name' => 'Bulanan',
             'duration_months' => 1,
-            'price' => 90000,
+            'price' => 80000,
         ]);
 
         $response = $this
@@ -47,7 +47,7 @@ class AdminMemberTest extends TestCase
 
         $this->assertDatabaseHas('membership_subscriptions', [
             'status' => 'active',
-            'amount_paid' => 90000,
+            'amount_paid' => 80000,
             'payment_method' => 'qris',
         ]);
 

@@ -22,3 +22,7 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Cloudflared binary
+cloudflared.exe
+*.exe

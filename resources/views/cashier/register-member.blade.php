@@ -95,9 +95,7 @@
                 <div>
                     <label class="form-label fw-semibold" for="reg_duration">Durasi Membership</label>
                     <select id="reg_duration" name="duration" class="form-select @error('duration') is-invalid @enderror" required>
-                        @foreach ([1,3,6,12] as $month)
-                            <option value="{{ $month }}" @selected(old('duration', 1) == $month)>{{ $month }} Bulan</option>
-                        @endforeach
+                        <option value="1" selected>1 Bulan (Rp 80.000)</option>
                     </select>
                     @error('duration')
                         <div class="invalid-feedback">{{ $message }}</div>
@@ -117,7 +115,7 @@
                 </div>
                 <div>
                     <label class="form-label fw-semibold" for="reg_payment_amount">Nominal (Opsional)</label>
-                    <input id="reg_payment_amount" name="payment_amount" type="number" min="1" class="form-control @error('payment_amount') is-invalid @enderror" value="{{ old('payment_amount') }}" placeholder="Default: 90.000 x durasi">
+                    <input id="reg_payment_amount" name="payment_amount" type="number" min="1" class="form-control @error('payment_amount') is-invalid @enderror" value="{{ old('payment_amount') }}" placeholder="Default: 80.000">
                     @error('payment_amount')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
@@ -225,7 +223,7 @@
             const cashWrap = document.querySelector('[data-register-cash-wrap]');
             const totalText = document.querySelector('[data-register-total]');
             const changeText = document.querySelector('[data-register-change]');
-            const PRICE_PER_MONTH = 90000;
+            const PRICE_PER_MONTH = 80000;
 
             const formatCurrency = (value) => `Rp${(Math.max(value, 0) || 0).toLocaleString('id-ID')}`;
             const isCash = () => (document.querySelector('input[name="payment_method"]:checked')?.value || 'cash') === 'cash';

@@ -1,0 +1,520 @@
+<mxfile host="app.diagrams.net" modified="2026-11-30T10:30:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="rel-db-wargym" name="Relational Database WARGYM">
+    <mxGraphModel dx="1500" dy="1300" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="1320" math="0" shadow="0">
+      <root>
+      <mxCell id="0" />
+      <mxCell id="1" parent="0" />
+      <mxCell id="tbl_users" value="users" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e2e8f0;strokeColor=#0f172a;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+        <mxGeometry x="40" y="40" width="250" height="182" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_users__id" value="[PK] id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#f8fafc;fontStyle=1;" vertex="1" parent="tbl_users">
+        <mxGeometry y="28" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_users__name" value="     name : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_users">
+        <mxGeometry y="50" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_users__login" value="[UQ] login : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_users">
+        <mxGeometry y="72" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_users__email" value="[UQ] email : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_users">
+        <mxGeometry y="94" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_users__role" value="     role : varchar(30)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_users">
+        <mxGeometry y="116" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_users__email_verified_at" value="     email_verified_at : timestamp" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_users">
+        <mxGeometry y="138" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_users__password" value="     password : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_users">
+        <mxGeometry y="160" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_members" value="members" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e2e8f0;strokeColor=#0f172a;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+        <mxGeometry x="380" y="40" width="270" height="292" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_members__id" value="[PK] id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#f8fafc;fontStyle=1;" vertex="1" parent="tbl_members">
+        <mxGeometry y="28" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_members__user_id" value="[FK,UQ] user_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_members">
+        <mxGeometry y="50" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_members__full_name" value="     full_name : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_members">
+        <mxGeometry y="72" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_members__email" value="[UQ] email : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_members">
+        <mxGeometry y="94" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_members__phone" value="     phone : varchar(30)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_members">
+        <mxGeometry y="116" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_members__checkin_code" value="[UQ] checkin_code : varchar(40)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_members">
+        <mxGeometry y="138" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_members__profile_photo_path" value="     profile_photo_path : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_members">
+        <mxGeometry y="160" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_members__photo_cnt" value="     profile_photo_change_count : tinyint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_members">
+        <mxGeometry y="182" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_members__joined_at" value="     joined_at : date" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_members">
+        <mxGeometry y="204" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_members__expires_at" value="     expires_at : date" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_members">
+        <mxGeometry y="226" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_members__reminder_at" value="     last_membership_reminder_at : timestamp" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_members">
+        <mxGeometry y="248" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_members__notes" value="     notes : text" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_members">
+        <mxGeometry y="270" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_subs" value="membership_subscriptions" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e2e8f0;strokeColor=#0f172a;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+        <mxGeometry x="740" y="40" width="270" height="204" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_subs__id" value="[PK] id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#f8fafc;fontStyle=1;" vertex="1" parent="tbl_subs">
+        <mxGeometry y="28" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_subs__member_id" value="[FK] member_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_subs">
+        <mxGeometry y="50" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_subs__plan_id" value="[FK] membership_plan_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_subs">
+        <mxGeometry y="72" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_subs__start_date" value="     start_date : date" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_subs">
+        <mxGeometry y="94" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_subs__end_date" value="     end_date : date" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_subs">
+        <mxGeometry y="116" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_subs__amount_paid" value="     amount_paid : int" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_subs">
+        <mxGeometry y="138" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_subs__payment_method" value="     payment_method : varchar(30)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_subs">
+        <mxGeometry y="160" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_subs__status" value="     status : varchar(20)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_subs">
+        <mxGeometry y="182" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_plans" value="membership_plans" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e2e8f0;strokeColor=#0f172a;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+        <mxGeometry x="1100" y="40" width="250" height="160" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_plans__id" value="[PK] id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#f8fafc;fontStyle=1;" vertex="1" parent="tbl_plans">
+        <mxGeometry y="28" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_plans__name" value="[UQ] name : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_plans">
+        <mxGeometry y="50" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_plans__duration_months" value="     duration_months : tinyint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_plans">
+        <mxGeometry y="72" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_plans__price" value="     price : int" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_plans">
+        <mxGeometry y="94" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_plans__description" value="     description : text" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_plans">
+        <mxGeometry y="116" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_plans__is_active" value="     is_active : boolean" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_plans">
+        <mxGeometry y="138" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_photo_req" value="profile_photo_change_requests" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e2e8f0;strokeColor=#0f172a;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+        <mxGeometry x="40" y="290" width="250" height="182" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_photo_req__id" value="[PK] id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#f8fafc;fontStyle=1;" vertex="1" parent="tbl_photo_req">
+        <mxGeometry y="28" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_photo_req__user_id" value="[FK] user_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_photo_req">
+        <mxGeometry y="50" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_photo_req__member_id" value="[FK] member_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_photo_req">
+        <mxGeometry y="72" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_photo_req__path" value="     requested_photo_path : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_photo_req">
+        <mxGeometry y="94" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_photo_req__status" value="     status : varchar(20)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_photo_req">
+        <mxGeometry y="116" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_photo_req__reviewed_at" value="     reviewed_at : timestamp" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_photo_req">
+        <mxGeometry y="138" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_photo_req__reviewed_by" value="[FK] reviewed_by : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_photo_req">
+        <mxGeometry y="160" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_checkins" value="checkins" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e2e8f0;strokeColor=#0f172a;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+        <mxGeometry x="380" y="390" width="270" height="270" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_checkins__id" value="[PK] id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#f8fafc;fontStyle=1;" vertex="1" parent="tbl_checkins">
+        <mxGeometry y="28" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_checkins__member_id" value="[FK] member_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_checkins">
+        <mxGeometry y="50" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_checkins__daily_guest_id" value="[FK] daily_guest_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_checkins">
+        <mxGeometry y="72" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_checkins__checked_in_at" value="     checked_in_at : timestamp" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_checkins">
+        <mxGeometry y="94" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_checkins__checkin_method" value="     checkin_method : varchar(20)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_checkins">
+        <mxGeometry y="116" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_checkins__verification_status" value="     verification_status : varchar(20)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_checkins">
+        <mxGeometry y="138" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_checkins__submitted_name" value="     submitted_name : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_checkins">
+        <mxGeometry y="160" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_checkins__submitted_phone" value="     submitted_phone : varchar(30)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_checkins">
+        <mxGeometry y="182" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_checkins__verified_at" value="     verified_at : timestamp" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_checkins">
+        <mxGeometry y="204" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_checkins__verified_by" value="[FK] verified_by : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_checkins">
+        <mxGeometry y="226" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_checkins__notes" value="     notes : text" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_checkins">
+        <mxGeometry y="248" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_renew_req" value="membership_renewal_requests" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e2e8f0;strokeColor=#0f172a;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+        <mxGeometry x="740" y="310" width="270" height="270" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_renew_req__id" value="[PK] id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#f8fafc;fontStyle=1;" vertex="1" parent="tbl_renew_req">
+        <mxGeometry y="28" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_renew_req__member_id" value="[FK] member_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_renew_req">
+        <mxGeometry y="50" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_renew_req__user_id" value="[FK] user_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_renew_req">
+        <mxGeometry y="72" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_renew_req__plan_id" value="[FK] membership_plan_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_renew_req">
+        <mxGeometry y="94" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_renew_req__amount" value="     amount : int" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_renew_req">
+        <mxGeometry y="116" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_renew_req__payment_method" value="     payment_method : varchar(30)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_renew_req">
+        <mxGeometry y="138" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_renew_req__proof_path" value="     payment_proof_path : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_renew_req">
+        <mxGeometry y="160" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_renew_req__status" value="     status : varchar(20)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_renew_req">
+        <mxGeometry y="182" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_renew_req__requested_at" value="     requested_at : timestamp" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_renew_req">
+        <mxGeometry y="204" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_renew_req__reviewed_at" value="     reviewed_at : timestamp" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_renew_req">
+        <mxGeometry y="226" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_renew_req__reviewed_by" value="[FK] reviewed_by : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_renew_req">
+        <mxGeometry y="248" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_guests" value="daily_guests" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e2e8f0;strokeColor=#0f172a;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+        <mxGeometry x="1100" y="260" width="250" height="138" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_guests__id" value="[PK] id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#f8fafc;fontStyle=1;" vertex="1" parent="tbl_guests">
+        <mxGeometry y="28" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_guests__full_name" value="     full_name : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_guests">
+        <mxGeometry y="50" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_guests__phone" value="     phone : varchar(30)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_guests">
+        <mxGeometry y="72" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_guests__visit_type" value="     visit_type : varchar(30)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_guests">
+        <mxGeometry y="94" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_guests__visit_at" value="     visit_at : timestamp" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_guests">
+        <mxGeometry y="116" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_feedbacks" value="member_feedbacks" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e2e8f0;strokeColor=#0f172a;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+        <mxGeometry x="40" y="540" width="250" height="204" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_feedbacks__id" value="[PK] id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#f8fafc;fontStyle=1;" vertex="1" parent="tbl_feedbacks">
+        <mxGeometry y="28" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_feedbacks__user_id" value="[FK] user_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_feedbacks">
+        <mxGeometry y="50" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_feedbacks__member_id" value="[FK] member_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_feedbacks">
+        <mxGeometry y="72" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_feedbacks__name" value="     name : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_feedbacks">
+        <mxGeometry y="94" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_feedbacks__email" value="     email : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_feedbacks">
+        <mxGeometry y="116" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_feedbacks__subject" value="     subject : varchar(120)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_feedbacks">
+        <mxGeometry y="138" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_feedbacks__message" value="     message : text" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_feedbacks">
+        <mxGeometry y="160" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_feedbacks__read_at" value="     read_at : timestamp" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_feedbacks">
+        <mxGeometry y="182" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx" value="transactions" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e2e8f0;strokeColor=#0f172a;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+        <mxGeometry x="380" y="720" width="270" height="380" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx__id" value="[PK] id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#f8fafc;fontStyle=1;" vertex="1" parent="tbl_tx">
+        <mxGeometry y="28" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx__invoice" value="[UQ] invoice : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_tx">
+        <mxGeometry y="50" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx__snap_token" value="     snap_token : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_tx">
+        <mxGeometry y="72" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx__member_id" value="[FK] member_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_tx">
+        <mxGeometry y="94" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx__daily_guest_id" value="[FK] daily_guest_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_tx">
+        <mxGeometry y="116" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx__cashier_user_id" value="[FK] cashier_user_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_tx">
+        <mxGeometry y="138" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx__type" value="     type : varchar(30)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_tx">
+        <mxGeometry y="160" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx__customer_name" value="     customer_name : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_tx">
+        <mxGeometry y="182" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx__description" value="     description : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_tx">
+        <mxGeometry y="204" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx__amount" value="     amount : int" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_tx">
+        <mxGeometry y="226" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx__paid_amount" value="     paid_amount : int" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_tx">
+        <mxGeometry y="248" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx__change_amount" value="     change_amount : int" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_tx">
+        <mxGeometry y="270" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx__payment_method" value="     payment_method : varchar(30)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_tx">
+        <mxGeometry y="292" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx__payment_status" value="     payment_status : varchar(20)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_tx">
+        <mxGeometry y="314" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx__transaction_at" value="     transaction_at : timestamp" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_tx">
+        <mxGeometry y="336" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx__notes" value="     notes : text" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_tx">
+        <mxGeometry y="358" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx_items" value="transaction_items" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e2e8f0;strokeColor=#0f172a;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+        <mxGeometry x="740" y="650" width="270" height="182" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx_items__id" value="[PK] id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#f8fafc;fontStyle=1;" vertex="1" parent="tbl_tx_items">
+        <mxGeometry y="28" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx_items__transaction_id" value="[FK] transaction_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_tx_items">
+        <mxGeometry y="50" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx_items__product_id" value="[FK] product_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_tx_items">
+        <mxGeometry y="72" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx_items__item_name" value="     item_name : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_tx_items">
+        <mxGeometry y="94" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx_items__quantity" value="     quantity : int" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_tx_items">
+        <mxGeometry y="116" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx_items__unit_price" value="     unit_price : int" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_tx_items">
+        <mxGeometry y="138" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_tx_items__subtotal" value="     subtotal : int" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_tx_items">
+        <mxGeometry y="160" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_products" value="products" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e2e8f0;strokeColor=#0f172a;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+        <mxGeometry x="1100" y="460" width="250" height="248" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_products__id" value="[PK] id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#f8fafc;fontStyle=1;" vertex="1" parent="tbl_products">
+        <mxGeometry y="28" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_products__category_id" value="[FK] category_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_products">
+        <mxGeometry y="50" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_products__name" value="     name : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_products">
+        <mxGeometry y="72" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_products__brand" value="     brand : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_products">
+        <mxGeometry y="94" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_products__sku" value="[UQ] sku : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_products">
+        <mxGeometry y="116" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_products__price" value="     price : int" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_products">
+        <mxGeometry y="138" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_products__stock" value="     stock : int" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_products">
+        <mxGeometry y="160" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_products__unit" value="     unit : varchar(30)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_products">
+        <mxGeometry y="182" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_products__description" value="     description : text" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_products">
+        <mxGeometry y="204" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_products__is_active" value="     is_active : boolean" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_products">
+        <mxGeometry y="226" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_announcements" value="announcements" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e2e8f0;strokeColor=#0f172a;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+        <mxGeometry x="40" y="810" width="250" height="160" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_announcements__id" value="[PK] id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#f8fafc;fontStyle=1;" vertex="1" parent="tbl_announcements">
+        <mxGeometry y="28" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_announcements__title" value="     title : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_announcements">
+        <mxGeometry y="50" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_announcements__body" value="     body : text" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_announcements">
+        <mxGeometry y="72" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_announcements__status" value="     status : varchar(20)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_announcements">
+        <mxGeometry y="94" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_announcements__publish_at" value="     publish_at : timestamp" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_announcements">
+        <mxGeometry y="116" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_announcements__archived_at" value="     archived_at : timestamp" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_announcements">
+        <mxGeometry y="138" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_expenses" value="expense_records" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e2e8f0;strokeColor=#0f172a;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+        <mxGeometry x="40" y="1020" width="250" height="182" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_expenses__id" value="[PK] id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#f8fafc;fontStyle=1;" vertex="1" parent="tbl_expenses">
+        <mxGeometry y="28" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_expenses__title" value="     title : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_expenses">
+        <mxGeometry y="50" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_expenses__category" value="     category : varchar(60)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_expenses">
+        <mxGeometry y="72" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_expenses__amount" value="     amount : int" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_expenses">
+        <mxGeometry y="94" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_expenses__payment_method" value="     payment_method : varchar(30)" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_expenses">
+        <mxGeometry y="116" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_expenses__expense_date" value="     expense_date : date" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_expenses">
+        <mxGeometry y="138" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_expenses__notes" value="     notes : text" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_expenses">
+        <mxGeometry y="160" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_stock_logs" value="product_stock_logs" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e2e8f0;strokeColor=#0f172a;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+        <mxGeometry x="740" y="900" width="270" height="182" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_stock_logs__id" value="[PK] id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#f8fafc;fontStyle=1;" vertex="1" parent="tbl_stock_logs">
+        <mxGeometry y="28" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_stock_logs__product_id" value="[FK] product_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_stock_logs">
+        <mxGeometry y="50" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_stock_logs__type" value="     type : enum" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_stock_logs">
+        <mxGeometry y="72" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_stock_logs__quantity" value="     quantity : int" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_stock_logs">
+        <mxGeometry y="94" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_stock_logs__description" value="     description : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_stock_logs">
+        <mxGeometry y="116" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_stock_logs__reference_id" value="     reference_id : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_stock_logs">
+        <mxGeometry y="138" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_stock_logs__user_id" value="[FK] user_id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;fontStyle=2;" vertex="1" parent="tbl_stock_logs">
+        <mxGeometry y="160" width="270" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_categories" value="categories" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e2e8f0;strokeColor=#0f172a;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+        <mxGeometry x="1100" y="770" width="250" height="94" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_categories__id" value="[PK] id : bigint" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#f8fafc;fontStyle=1;" vertex="1" parent="tbl_categories">
+        <mxGeometry y="28" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_categories__name" value="[UQ] name : varchar" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_categories">
+        <mxGeometry y="50" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="tbl_categories__description" value="     description : text" style="text;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontColor=#0f172a;fillColor=#ffffff;" vertex="1" parent="tbl_categories">
+        <mxGeometry y="72" width="250" height="22" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToOne;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_users__id" target="tbl_members__user_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_users__id" target="tbl_photo_req__user_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_users__id" target="tbl_photo_req__reviewed_by">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_users__id" target="tbl_feedbacks__user_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_users__id" target="tbl_checkins__verified_by">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_users__id" target="tbl_tx__cashier_user_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_users__id" target="tbl_renew_req__user_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_users__id" target="tbl_renew_req__reviewed_by">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_users__id" target="tbl_stock_logs__user_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_members__id" target="tbl_subs__member_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_members__id" target="tbl_renew_req__member_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_members__id" target="tbl_checkins__member_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_members__id" target="tbl_tx__member_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_members__id" target="tbl_photo_req__member_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_members__id" target="tbl_feedbacks__member_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_plans__id" target="tbl_subs__plan_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_plans__id" target="tbl_renew_req__plan_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_guests__id" target="tbl_checkins__daily_guest_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_guests__id" target="tbl_tx__daily_guest_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_tx__id" target="tbl_tx_items__transaction_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_products__id" target="tbl_tx_items__product_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_products__id" target="tbl_stock_logs__product_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="rel_23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;strokeWidth=1.2;fontSize=10;" edge="1" parent="1" source="tbl_categories__id" target="tbl_products__category_id">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

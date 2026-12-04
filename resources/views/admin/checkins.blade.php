@@ -771,7 +771,7 @@
                             <label class="form-label small text-uppercase fw-bold opacity-50">Harga (Rp)</label>
                             <input type="number" name="price"
                                 class="form-control bg-white bg-opacity-10 border-0 text-white p-3"
-                                style="border-radius: 0.8rem;" value="25000" required>
+                                style="border-radius: 0.8rem;" value="10000" required>
                         </div>
                         <div class="mb-0">
                             <label class="form-label small text-uppercase fw-bold opacity-50">Metode Pembayaran</label>

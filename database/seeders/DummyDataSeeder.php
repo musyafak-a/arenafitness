@@ -127,23 +127,23 @@ class DummyDataSeeder extends Seeder
         $memberData = [
             // Active members (membership masih berlaku)
             ['full_name' => 'Ahmad Rizki Pratama',  'email' => 'ahmad.rizki@gmail.com',    'phone' => '081234567890', 'joined_months_ago' => 6,  'status' => 'active',  'plan' => 'Bulanan'],
-            ['full_name' => 'Budi Santoso',         'email' => 'budi.santoso@gmail.com',   'phone' => '081345678901', 'joined_months_ago' => 4,  'status' => 'active',  'plan' => '3 Bulan'],
-            ['full_name' => 'Citra Dewi Lestari',   'email' => 'citra.dewi@gmail.com',     'phone' => '081456789012', 'joined_months_ago' => 8,  'status' => 'active',  'plan' => '6 Bulan'],
+            ['full_name' => 'Budi Santoso',         'email' => 'budi.santoso@gmail.com',   'phone' => '081345678901', 'joined_months_ago' => 4,  'status' => 'active',  'plan' => 'Bulanan'],
+            ['full_name' => 'Citra Dewi Lestari',   'email' => 'citra.dewi@gmail.com',     'phone' => '081456789012', 'joined_months_ago' => 8,  'status' => 'active',  'plan' => 'Bulanan'],
             ['full_name' => 'Deni Firmansyah',      'email' => 'deni.firman@gmail.com',    'phone' => '081567890123', 'joined_months_ago' => 2,  'status' => 'active',  'plan' => 'Bulanan'],
-            ['full_name' => 'Eka Putri Rahayu',     'email' => 'eka.putri@gmail.com',      'phone' => '081678901234', 'joined_months_ago' => 10, 'status' => 'active',  'plan' => 'Tahunan'],
+            ['full_name' => 'Eka Putri Rahayu',     'email' => 'eka.putri@gmail.com',      'phone' => '081678901234', 'joined_months_ago' => 10, 'status' => 'active',  'plan' => 'Bulanan'],
             ['full_name' => 'Fajar Nugroho',        'email' => 'fajar.nugroho@gmail.com',  'phone' => '081789012345', 'joined_months_ago' => 1,  'status' => 'active',  'plan' => 'Bulanan'],
-            ['full_name' => 'Gita Ayu Permata',     'email' => 'gita.ayu@gmail.com',       'phone' => '081890123456', 'joined_months_ago' => 3,  'status' => 'active',  'plan' => '3 Bulan'],
-            ['full_name' => 'Hendra Wijaya',        'email' => 'hendra.w@gmail.com',       'phone' => '081901234567', 'joined_months_ago' => 5,  'status' => 'active',  'plan' => '6 Bulan'],
+            ['full_name' => 'Gita Ayu Permata',     'email' => 'gita.ayu@gmail.com',       'phone' => '081890123456', 'joined_months_ago' => 3,  'status' => 'active',  'plan' => 'Bulanan'],
+            ['full_name' => 'Hendra Wijaya',        'email' => 'hendra.w@gmail.com',       'phone' => '081901234567', 'joined_months_ago' => 5,  'status' => 'active',  'plan' => 'Bulanan'],
 
             // Expired members (membership sudah habis)
             ['full_name' => 'Irfan Maulana',        'email' => 'irfan.maul@gmail.com',     'phone' => '082012345678', 'joined_months_ago' => 5,  'status' => 'expired', 'plan' => 'Bulanan'],
-            ['full_name' => 'Joko Widodo Saputra',  'email' => 'joko.saputra@gmail.com',   'phone' => '082123456789', 'joined_months_ago' => 7,  'status' => 'expired', 'plan' => '3 Bulan'],
+            ['full_name' => 'Joko Widodo Saputra',  'email' => 'joko.saputra@gmail.com',   'phone' => '082123456789', 'joined_months_ago' => 7,  'status' => 'expired', 'plan' => 'Bulanan'],
             ['full_name' => 'Kartika Sari',         'email' => 'kartika.sari@gmail.com',   'phone' => '082234567890', 'joined_months_ago' => 9,  'status' => 'expired', 'plan' => 'Bulanan'],
             ['full_name' => 'Lukman Hakim',         'email' => 'lukman.hakim@gmail.com',   'phone' => '082345678901', 'joined_months_ago' => 4,  'status' => 'expired', 'plan' => 'Bulanan'],
 
             // New members (baru bergabung, belum banyak check-in)
             ['full_name' => 'Maya Anggraini',       'email' => 'maya.anggraini@gmail.com', 'phone' => '082456789012', 'joined_months_ago' => 0,  'status' => 'active',  'plan' => 'Bulanan'],
-            ['full_name' => 'Nanda Prasetyo',       'email' => 'nanda.pras@gmail.com',     'phone' => '082567890123', 'joined_months_ago' => 0,  'status' => 'active',  'plan' => '3 Bulan'],
+            ['full_name' => 'Nanda Prasetyo',       'email' => 'nanda.pras@gmail.com',     'phone' => '082567890123', 'joined_months_ago' => 0,  'status' => 'active',  'plan' => 'Bulanan'],
             ['full_name' => 'Olivia Putri Salsabila','email' => 'olivia.ps@gmail.com',     'phone' => '082678901234', 'joined_months_ago' => 0,  'status' => 'active',  'plan' => 'Bulanan'],
         ];
 
@@ -378,7 +378,7 @@ class DummyDataSeeder extends Seeder
         }
 
         // ── Daily pass transactions ──────────────────────────────────────
-        $dailyPassPrice = 25000;
+        $dailyPassPrice = 10000;
         foreach ($dailyGuests as $guest) {
             Transaction::updateOrCreate(
                 ['invoice' => 'INV-' . now()->format('Ymd') . '-' . str_pad($invoiceCounter, 4, '0', STR_PAD_LEFT)],
@@ -600,9 +600,9 @@ class DummyDataSeeder extends Seeder
         // Some expired members have pending renewal requests
         $renewals = [
             ['member_index' => 8,  'plan' => 'Bulanan',  'status' => 'pending',  'payment_method' => 'qris'],
-            ['member_index' => 9,  'plan' => '3 Bulan',  'status' => 'pending',  'payment_method' => 'transfer'],
+            ['member_index' => 9,  'plan' => 'Bulanan',  'status' => 'pending',  'payment_method' => 'transfer'],
             ['member_index' => 10, 'plan' => 'Bulanan',  'status' => 'rejected', 'payment_method' => 'qris'],
-            ['member_index' => 11, 'plan' => '6 Bulan',  'status' => 'approved', 'payment_method' => 'transfer'],
+            ['member_index' => 11, 'plan' => 'Bulanan',  'status' => 'approved', 'payment_method' => 'transfer'],
         ];
 
         foreach ($renewals as $r) {

@@ -1,0 +1,70 @@
+2.2.7 Metode Pengembangan Perangkat Lunak (Waterfall)
+Penelitian ini menggunakan metode Waterfall (model sekuensial linier), yaitu pendekatan pengembangan perangkat lunak secara sistematis dan berurutan mulai dari analisis hingga pemeliharaan (Pressman & Maxim, 2020; Sommerville, 2016). Metode ini dipilih karena seluruh kebutuhan fungsional platform WARGYM—mulai dari kasir POS, presensi QR Code, pembayaran Midtrans, notifikasi pengingat masa aktif pada aplikasi mobile, hingga asisten latihan mandiri—telah terdefinisi secara jelas sejak awal. Tahapan Waterfall yang diterapkan meliputi:
+
+1. Analisis Kebutuhan: Mengidentifikasi kebutuhan bisnis WARGYM Jombang serta fitur bagi empat peran pengguna (Master Admin, Admin Gym, Kasir, dan Member).
+2. Perancangan Sistem: Memodelkan alur sistem menggunakan UML (Use Case dan Activity Diagram), merancang basis data relasional (ERD), serta membuat desain antarmuka web dan mobile.
+3. Implementasi: Membangun backend dan panel web menggunakan framework Laravel dengan basis data MySQL, aplikasi mobile member menggunakan Flutter, serta mengintegrasikan RESTful API dan Midtrans Snap.
+4. Pengujian: Memvalidasi seluruh fungsionalitas sistem menggunakan Black-Box Testing, termasuk akurasi perhitungan Smart Stacking, validasi webhook Midtrans, serta fitur rest timer dan penghitung repetisi.
+5. Penyebaran dan Pemeliharaan: Meluncurkan platform pada operasional WARGYM serta melakukan pemantauan, perbaikan bug, dan pemeliharaan sistem.
+
+
+2.2.8 Arsitektur Sistem (Client-Server MVC dan RESTful API)
+Platform layanan gym WARGYM menerapkan arsitektur Client-Server berbasis pola Model-View-Controller (MVC) yang dipadukan dengan RESTful API (Fielding, 2000; Pressman & Maxim, 2020). Arsitektur ini memisahkan lapisan antarmuka, logika bisnis, dan penyimpanan data agar sistem lebih terstruktur dan mudah dikembangkan. Arsitektur sistem terbagi menjadi tiga lapisan utama:
+
+1. Lapisan Klien (Client Layer): Terdiri atas Web Client berbasis Laravel Blade untuk operasional kasir POS, manajemen stok, dan laporan oleh staf/admin, serta Mobile Client berbasis Flutter bagi member untuk presensi QR Code, perpanjangan paket online, dan akses modul Asisten Latihan Mandiri.
+2. Lapisan Peladen dan Logika (Application Server): Dikelola oleh framework Laravel yang berperan sebagai pengendali logika bisnis web (dengan otorisasi RBAC) sekaligus penyedia layanan RESTful API berformat JSON melalui HTTPS dengan autentikasi Laravel Sanctum. Lapisan ini juga menangani Webhook Callback dari Midtrans serta memicu notifikasi pengingat masa aktif ke aplikasi mobile member.
+3. Lapisan Basis Data (Data Layer): Menggunakan basis data relasional MySQL terpusat untuk menyimpan data pengguna, keanggotaan, presensi, transaksi kasir/daring, produk, serta riwayat stok dan pengeluaran.
+
+
+2.2.10 Unified Modeling Language (UML)
+Unified Modeling Language (UML) adalah bahasa pemodelan visual standar yang dikelola oleh Object Management Group (OMG) untuk merancang dan mendokumentasikan sistem perangkat lunak berorientasi objek (Object Management Group, 2017). Dalam perancangan platform WARGYM, pemodelan difokuskan pada dua diagram utama, yaitu Use Case Diagram dan Activity Diagram.
+
+1. Use Case Diagram
+Use Case Diagram memetakan fungsionalitas sistem dari sudut pandang interaksi aktor luar (Master Admin, Admin Gym, Kasir, Member, dan Midtrans) terhadap layanan di dalam sistem (Object Management Group, 2017). Simbol standar Use Case Diagram ditunjukkan pada Tabel 2.x.
+
+Tabel 2.x Simbol Use Case Diagram
++------------------------+-------------------+-----------------------------------------------------------+
+| Simbol                  | Nama Simbol       | Keterangan                                                |
++------------------------+-------------------+-----------------------------------------------------------+
+| Gambar orang (stickman)| Aktor (Actor)     | Pengguna manusia atau sistem eksternal yang berinteraksi  |
+|                        |                   | dengan sistem.                                            |
++------------------------+-------------------+-----------------------------------------------------------+
+| Bentuk elips horizontal| Use Case          | Fungsionalitas atau layanan yang disediakan oleh sistem.  |
++------------------------+-------------------+-----------------------------------------------------------+
+| Garis lurus padat      | Asosiasi          | Menghubungkan aktor dengan use case yang dapat diaksesnya.|
++------------------------+-------------------+-----------------------------------------------------------+
+| Panah putus-putus      | Include           | Relasi yang menandakan suatu use case wajib menjalankan   |
+| (<<include>>)          |                   | use case tujuan agar proses selesai.                      |
++------------------------+-------------------+-----------------------------------------------------------+
+| Panah putus-putus      | Extend            | Relasi perilaku opsional yang hanya dijalankan saat       |
+| (<<extend>>)           |                   | kondisi tertentu terpenuhi.                               |
++------------------------+-------------------+-----------------------------------------------------------+
+| Panah segitiga tertutup| Generalisasi      | Hubungan pewarisan dari elemen umum ke elemen spesifik.   |
++------------------------+-------------------+-----------------------------------------------------------+
+| Persegi panjang        | Batas Sistem      | Membatasi ruang lingkup sistem dengan aktor di luarnya.   |
++------------------------+-------------------+-----------------------------------------------------------+
+Sumber: diadaptasi dari Object Management Group (2017)
+
+2. Activity Diagram
+Activity Diagram memvisualisasikan alur kerja (workflow) proses bisnis sistem secara berurutan dari awal hingga akhir, termasuk percabangan keputusan (Object Management Group, 2017). Diagram ini dilengkapi jalur peran (swimlane) untuk memisahkan tanggung jawab antara pengguna, antarmuka web/mobile, server Laravel, dan layanan eksternal (Midtrans) pada proses seperti presensi QR Code dan transaksi kasir/daring. Simbol standar Activity Diagram ditunjukkan pada Tabel 2.y.
+
+Tabel 2.y Simbol Activity Diagram
++------------------------+-------------------+-----------------------------------------------------------+
+| Simbol                 | Nama Simbol       | Keterangan                                                |
++------------------------+-------------------+-----------------------------------------------------------+
+| Lingkaran hitam padat  | Titik Awal        | Menandai dimulainya aliran aktivitas.                     |
++------------------------+-------------------+-----------------------------------------------------------+
+| Lingkaran ganda bertitik| Titik Akhir      | Menandai berakhirnya seluruh aliran aktivitas.            |
++------------------------+-------------------+-----------------------------------------------------------+
+| Persegi sudut membulat | Status Aksi       | Langkah proses atau pekerjaan yang dijalankan sistem/aktor|
++------------------------+-------------------+-----------------------------------------------------------+
+| Bentuk belah ketupat   | Decision / Merge  | Percabangan kondisi logika atau penggabungan alur cabang. |
++------------------------+-------------------+-----------------------------------------------------------+
+| Batang garis tebal     | Fork / Join       | Pemecahan satu alur menjadi paralel atau penggabungannya. |
++------------------------+-------------------+-----------------------------------------------------------+
+| Garis berpanah padat   | Control Flow      | Menunjukkan arah urutan perpindahan antar aktivitas.      |
++------------------------+-------------------+-----------------------------------------------------------+
+| Kolom partisi vertikal | Swimlane          | Mengelompokkan aksi berdasarkan aktor/sistem penanggung   |
+|                        |                   | jawabnya.                                                 |
++------------------------+-------------------+-----------------------------------------------------------+
+Sumber: diadaptasi dari Object Management Group (2017)

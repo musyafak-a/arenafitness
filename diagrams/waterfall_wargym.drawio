@@ -1,0 +1,193 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" pages="2">
+  <diagram id="waterfall-ringkas" name="Waterfall (Ringkas - Gambar 3.1)">
+    <mxGraphModel dx="1100" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1060" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Judul Diagram (bisa diedit atau dihapus) -->
+        <mxCell id="wf_title" value="Metode Pengembangan Sistem Waterfall — Platform WARGYM" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Times New Roman;fontSize=15;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="20" width="940" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Tahap 1: Analisis Kebutuhan -->
+        <mxCell id="wf_s1" value="&lt;b style=&quot;font-size:12px&quot;&gt;1. Analisis Kebutuhan&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:10px;color:#334155&quot;&gt;(Requirement Analysis)&lt;/i&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Observasi, wawancara &amp;amp; spesifikasi kebutuhan Web &amp;amp; Mobile&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;fontFamily=Times New Roman;fontColor=#0F172A;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="240" height="76" as="geometry" />
+        </mxCell>
+
+        <!-- Tahap 2: Perancangan Sistem -->
+        <mxCell id="wf_s2" value="&lt;b style=&quot;font-size:12px&quot;&gt;2. Perancangan Sistem&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:10px;color:#334155&quot;&gt;(System Design)&lt;/i&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;UML (Use Case, Activity), ERD, Arsitektur &amp;amp; Wireframe UI&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=1.8;fontFamily=Times New Roman;fontColor=#0F172A;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="235" y="186" width="240" height="76" as="geometry" />
+        </mxCell>
+
+        <!-- Tahap 3: Implementasi -->
+        <mxCell id="wf_s3" value="&lt;b style=&quot;font-size:12px&quot;&gt;3. Implementasi&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:10px;color:#334155&quot;&gt;(Implementation)&lt;/i&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Laravel 12, MySQL/SQLite, Midtrans, WA Gateway &amp;amp; Flutter&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEFCE8;strokeColor=#A16207;strokeWidth=1.8;fontFamily=Times New Roman;fontColor=#0F172A;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="292" width="240" height="76" as="geometry" />
+        </mxCell>
+
+        <!-- Tahap 4: Pengujian Sistem -->
+        <mxCell id="wf_s4" value="&lt;b style=&quot;font-size:12px&quot;&gt;4. Pengujian Sistem&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:10px;color:#334155&quot;&gt;(Black Box Testing)&lt;/i&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Uji fungsionalitas modul Web, API, Webhook &amp;amp; Mobile&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=1.8;fontFamily=Times New Roman;fontColor=#0F172A;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="585" y="398" width="240" height="76" as="geometry" />
+        </mxCell>
+
+        <!-- Tahap 5: Evaluasi Sistem -->
+        <mxCell id="wf_s5" value="&lt;b style=&quot;font-size:12px&quot;&gt;5. Evaluasi Sistem&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:10px;color:#334155&quot;&gt;(Evaluation)&lt;/i&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;Tinjauan mitra WARGYM &amp;amp; penyempurnaan akhir sistem&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.8;fontFamily=Times New Roman;fontColor=#0F172A;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="760" y="504" width="240" height="76" as="geometry" />
+        </mxCell>
+
+        <!-- Panah Maju (Forward Sequence) -->
+        <mxCell id="fwd_1_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#0F172A;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="wf_s1" target="wf_s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fwd_2_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#0F172A;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="wf_s2" target="wf_s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fwd_3_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#0F172A;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="wf_s3" target="wf_s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fwd_4_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#0F172A;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="wf_s4" target="wf_s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Panah Umpan Balik / Verifikasi (Feedback Loop) -->
+        <mxCell id="bck_2_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#64748B;strokeWidth=1.3;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;" edge="1" parent="1" source="wf_s2" target="wf_s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bck_3_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#64748B;strokeWidth=1.3;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;" edge="1" parent="1" source="wf_s3" target="wf_s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bck_4_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#64748B;strokeWidth=1.3;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;" edge="1" parent="1" source="wf_s4" target="wf_s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bck_5_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#64748B;strokeWidth=1.3;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;" edge="1" parent="1" source="wf_s5" target="wf_s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Legenda -->
+        <mxCell id="legend_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="510" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_title" value="Keterangan Alur:" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Times New Roman;fontSize=10;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="72" y="514" width="140" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_fwd" value="" style="endArrow=block;endFill=1;html=1;strokeColor=#0F172A;strokeWidth=1.8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="74" y="542" as="sourcePoint" />
+            <mxPoint x="118" y="542" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend_fwd_lbl" value="Alur Tahapan Sekuensial" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Times New Roman;fontSize=10;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="126" y="533" width="180" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_bck" value="" style="endArrow=open;endFill=0;html=1;strokeColor=#64748B;strokeWidth=1.3;dashed=1;dashPattern=6 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="74" y="562" as="sourcePoint" />
+            <mxPoint x="118" y="562" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend_bck_lbl" value="Umpan Balik &amp; Verifikasi" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Times New Roman;fontSize=10;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="126" y="553" width="180" height="18" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="waterfall-detail" name="Waterfall (Detail Output WARGYM)">
+    <mxGraphModel dx="1200" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="680" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Judul -->
+        <mxCell id="d_title" value="Tahapan Model Waterfall dan Luaran Pengembangan Platform WARGYM" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Times New Roman;fontSize=15;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="50" y="20" width="1060" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Tahap 1 -->
+        <mxCell id="d_s1" value="&lt;b&gt;1. Analisis Kebutuhan&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Requirement Analysis)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;fontFamily=Times New Roman;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="50" y="80" width="180" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="d_o1" value="• Wawancara &amp; observasi di WARGYM Jombang&lt;br&gt;• Identifikasi 6 masalah operasional &amp; batasan sistem&lt;br&gt;• Spesifikasi 12 kebutuhan fungsional &amp; 6 nonfungsional" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;fillColor=#FFFFFF;strokeColor=#93C5FD;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10;fontColor=#1E293B;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="760" y="80" width="350" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Tahap 2 -->
+        <mxCell id="d_s2" value="&lt;b&gt;2. Perancangan Sistem&lt;/b&gt;&lt;br&gt;&lt;i&gt;(System Design)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=1.8;fontFamily=Times New Roman;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="175" y="190" width="180" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="d_o2" value="• Use Case Diagram (7 aktor, 14 UC) &amp; 5 Activity Diagram&lt;br&gt;• ERD &amp; struktur 21 tabel (16 inti + 5 modul latihan)&lt;br&gt;• Arsitektur MVC + REST API &amp; wireframe Web/Flutter" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;fillColor=#FFFFFF;strokeColor=#86EFAC;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10;fontColor=#1E293B;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="760" y="190" width="350" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Tahap 3 -->
+        <mxCell id="d_s3" value="&lt;b&gt;3. Implementasi&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Implementation)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEFCE8;strokeColor=#A16207;strokeWidth=1.8;fontFamily=Times New Roman;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="300" y="300" width="180" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="d_o3" value="• Web Laravel 12 (POS, QR Check-in, RBAC, Laporan)&lt;br&gt;• Midtrans Snap Webhook SHA-512 &amp; Smart Stacking&lt;br&gt;• WA Gateway (Evolution API) &amp; Mobile Flutter (Workout)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;fillColor=#FFFFFF;strokeColor=#FDE047;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10;fontColor=#1E293B;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="760" y="300" width="350" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Tahap 4 -->
+        <mxCell id="d_s4" value="&lt;b&gt;4. Pengujian Sistem&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Black Box Testing)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=1.8;fontFamily=Times New Roman;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="425" y="410" width="180" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="d_o4" value="• Uji 11 skenario Black Box (BB-01 s.d. BB-11)&lt;br&gt;• Validasi RBAC, stok POS, QR scanner, &amp; Midtrans Sandbox&lt;br&gt;• Uji Workout Logger, Rest Timer &amp; pengingat WhatsApp" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;fillColor=#FFFFFF;strokeColor=#FDBA74;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10;fontColor=#1E293B;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="760" y="410" width="350" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Tahap 5 -->
+        <mxCell id="d_s5" value="&lt;b&gt;5. Evaluasi Sistem&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Evaluation)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.8;fontFamily=Times New Roman;fontSize=11;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="550" y="520" width="180" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="d_o5" value="• Peninjauan kesesuaian sistem bersama mitra WARGYM&lt;br&gt;• Perbaikan minor antarmuka &amp; validasi alur operasional&lt;br&gt;• Dokumentasi teknis &amp; persiapan serah terima sistem" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10;fontColor=#1E293B;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="760" y="520" width="350" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Panah Maju -->
+        <mxCell id="dfwd_1_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#0F172A;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="d_s1" target="d_s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dfwd_2_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#0F172A;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="d_s2" target="d_s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dfwd_3_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#0F172A;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="d_s3" target="d_s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dfwd_4_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#0F172A;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="d_s4" target="d_s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Panah Feedback -->
+        <mxCell id="dbck_2_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#64748B;strokeWidth=1.3;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;" edge="1" parent="1" source="d_s2" target="d_s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dbck_3_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#64748B;strokeWidth=1.3;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;" edge="1" parent="1" source="d_s3" target="d_s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dbck_4_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#64748B;strokeWidth=1.3;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;" edge="1" parent="1" source="d_s4" target="d_s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dbck_5_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#64748B;strokeWidth=1.3;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;" edge="1" parent="1" source="d_s5" target="d_s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Garis Penghubung ke Luaran (Output) -->
+        <mxCell id="link_1" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#94A3B8;strokeWidth=1.2;dashed=1;dashPattern=3 3;" edge="1" parent="1" source="d_s1" target="d_o1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link_2" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#94A3B8;strokeWidth=1.2;dashed=1;dashPattern=3 3;" edge="1" parent="1" source="d_s2" target="d_o2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link_3" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#94A3B8;strokeWidth=1.2;dashed=1;dashPattern=3 3;" edge="1" parent="1" source="d_s3" target="d_o3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link_4" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#94A3B8;strokeWidth=1.2;dashed=1;dashPattern=3 3;" edge="1" parent="1" source="d_s4" target="d_o4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link_5" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#94A3B8;strokeWidth=1.2;dashed=1;dashPattern=3 3;" edge="1" parent="1" source="d_s5" target="d_o5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

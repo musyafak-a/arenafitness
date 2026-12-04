@@ -26,7 +26,7 @@ class RouteHelpers
             'cashier'      => redirect()->route('cashier.dashboard'),
             'master_admin' => redirect()->route('admin.dashboard'),
             'member'       => redirect()->route('member.dashboard'),
-            default        => redirect()->route('login'),
+            default        => redirect()->route('member.company-profile'),
         };
     }
 

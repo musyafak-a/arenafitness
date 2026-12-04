@@ -1,0 +1,148 @@
+================================================================================
+HASIL ANALISIS DAN DRAF BAB 2 (POIN 2.2.7, 2.2.8, DAN 2.2.10)
+BERDASARKAN ACUAN: "Proposal Laporan Akhir - Sistem Informasi ALC pada PT ABC.pdf"
+UNTUK SISTEM: WARGYM JOMBANG (MOHAMMAD YUSRIL MUSYAFAK)
+================================================================================
+
+--------------------------------------------------------------------------------
+BAGIAN 1: ANALISIS POIN 2.2.7 (METODE PENGEMBANGAN SISTEM)
+--------------------------------------------------------------------------------
+1. Analisis pada File Acuan (PT ABC):
+   - Pada file acuan, subbab 2.2.7 berjudul "Sistem Informasi dan Metode Pengembangan Agile".
+   - Acuan menguraikan beberapa model Software Development Life Cycle (SDLC) seperti Waterfall,
+     Incremental, Spiral, dan Prototyping.
+   - Peneliti pada PT ABC memilih METODE AGILE (SCRUM) karena sistem dikembangkan di atas sistem
+     yang sudah berjalan (eksisting), membutuhkan sprint rutin, dan perubahannya perlu cepat
+     dikonfirmasi bersama pengguna di lini perakitan pabrik.
+
+2. Identifikasi Metode untuk Sistem WARGYM Anda:
+   Jika melihat karakteristik sistem WARGYM (rancang bangun baru dari nol / greenfield, ruang lingkup
+   kebutuhan yang sudah terdefinisi jelas sejak awal, batasan 1 bulan membership Rp 80.000, daily pass
+   Rp 10.000, serta jadwal pengerjaan skripsi/laporan akhir berdurasi 6 bulan di D3 Manajemen Informatika),
+   maka metode yang digunakan oleh sistem Anda adalah:
+   
+   👉 METODE WATERFALL (CLASSIC LIFE CYCLE / LINEAR SEQUENTIAL MODEL)
+      (Referensi utama: Pressman & Maxim, 2020; Sommerville, 2016)
+
+   Alasan Mengapa Sistem Anda Menggunakan Waterfall:
+   a. Kebutuhan Sistem Jelas & Terstruktur di Awal (Requirements Well-Defined):
+      Seluruh proses bisnis utama telah dipetakan secara definitif: modul kasir POS, tiket harian,
+      validasi presensi QR Code, integrasi Midtrans, pengingat WhatsApp gateway, dan modul asisten
+      latihan mandiri (workout assistant).
+   b. Alur Tahapan Teratur Sesuai Jadwal Tugas Akhir:
+      Tahapan berjalan secara sekuensial linear:
+      - Tahap 1: Analisis Kebutuhan (Requirements Analysis) di WARGYM Jombang
+      - Tahap 2: Perancangan Sistem (Design) meliputi UML (Use Case & Activity Diagram), ERD, dan UI/UX
+      - Tahap 3: Implementasi Pemrograman (Coding) menggunakan Laravel (Web) dan Flutter (Mobile)
+      - Tahap 4: Pengujian Sistem (Testing) menggunakan Black-Box Testing
+      - Tahap 5: Pemeliharaan & Dokumentasi (Deployment/Maintenance)
+   c. Sangat Standar dan Disukai Penguji D3 Polinema:
+      Model Waterfall memberikan kejelasan batas antara dokumen perancangan di Bab 3 dan realisasi kode
+      di Bab 4, serta selaras dengan tabel Jadwal Kegiatan (Gantt Chart) 6 bulan yang berurutan.
+
+   *(Catatan Fleksibilitas: Jika dosen pembimbing Anda secara spesifik meminta pendekatan berbasis sprint,
+   maka dapat menggunakan Agile Scrum seperti pada jurnal Trisudarmo et al. 2026. Namun secara de facto
+   berdasarkan proposal bab 1 & jadwal kegiatan Anda, metode utamanya adalah Waterfall).*
+
+
+--------------------------------------------------------------------------------
+BAGIAN 2: ANALISIS POIN 2.2.8 (ARSITEKTUR SISTEM)
+--------------------------------------------------------------------------------
+1. Analisis pada File Acuan (PT ABC):
+   - Pada file acuan, subbab 2.2.8 menggunakan "Arsitektur Microservice".
+   - Sistem dipecah menjadi layanan-layanan independen yang sangat banyak (layanan autentikasi,
+     data master, perencanaan produksi, perakitan, andon) dengan database masing-masing, yang
+     berkomunikasi lewat gRPC dan REST API Gateway. Cocok untuk skala enterprise pabrik mobil besar.
+
+2. Identifikasi Arsitektur untuk Sistem WARGYM Anda:
+   Sistem Anda TIDAK menggunakan Microservice karena akan mengakibatkan over-engineering, latensi
+   tinggi, dan kompleksitas deployment server yang tidak perlu untuk skala UMKM gym.
+   
+   Sistem WARGYM Anda menggunakan:
+   👉 ARSITEKTUR CLIENT-SERVER BERBASIS MODEL-VIEW-CONTROLLER (MVC) 
+      DIPADUKAN DENGAN ENGINE RESTful API (HYBRID WEB-MOBILE MONOLITH)
+      (Referensi: Pressman & Maxim, 2020; Laudon & Traver, 2022)
+
+   Karakteristik Arsitektur WARGYM:
+   a. Sisi Backend & Web Admin/Kasir (Laravel):
+      Menggunakan pola arsitektur Model-View-Controller (MVC) terpusat:
+      - Model: Mengelola entitas basis data (users, members, checkins, transactions, expenses, products)
+        menggunakan Eloquent ORM.
+      - View: Merender tampilan antarmuka responsif bagi Master Admin, Admin Gym, dan Kasir POS
+        menggunakan Blade templating dan Tailwind/Bootstrap styling.
+      - Controller: Mengatur logika bisnis operasional, verifikasi signature webhook Midtrans, dan
+        kalkulasi logika akumulatif Smart Stacking masa aktif.
+   b. Sisi Mobile Member (Flutter):
+      Bertindak sebagai Client Mandiri yang berkomunikasi dua arah dengan server Laravel melalui
+      antarmuka RESTful API (Application Programming Interface) bertukar data berformat JSON di atas
+      protokol aman HTTPS dengan token autentikasi (Laravel Sanctum).
+   c. Integrasi Layanan Pihak Ketiga (External Services Integration):
+      Backend server secara otomatis menerima sinyal callback dari Payment Gateway Midtrans (Snap API)
+      dan memicu pengiriman pesan pengingat jatuh tempo ke WhatsApp Gateway secara asynchronous.
+
+
+--------------------------------------------------------------------------------
+BAGIAN 3: DRAF NASKAH POIN 2.2.10 UNIFIED MODELING LANGUAGE (UML)
+(Disesuaikan Persis dengan Format & Standar File Acuan untuk Sistem WARGYM)
+--------------------------------------------------------------------------------
+
+2.2.10 Unified Modeling Language (UML)
+Unified Modeling Language (UML) adalah bahasa pemodelan visual berstandar industri yang dikelola oleh Object Management Group (OMG) untuk menspesifikasikan, menggambarkan, membangun, serta mendokumentasikan artefak dan perilaku dari suatu sistem perangkat lunak berorientasi objek (Object Management Group, 2017). UML menyediakan sekumpulan notasi grafis yang memungkinkan pengembang sistem dan pemangku kepentingan (stakeholder) memiliki persepsi yang sama terhadap struktur dan alur kerja sistem yang dibangun. Dalam penelitian tugas akhir ini, pemodelan sistem difokuskan pada dua diagram utama, yaitu use case diagram dan activity diagram, untuk memetakan interaksi fungsional antara empat peran pengguna (Master Admin, Admin Gym, Kasir, dan Member) pada platform web Laravel dan aplikasi mobile Flutter.
+
+Use case diagram digunakan untuk memetakan fungsi-fungsi atau layanan yang disediakan oleh sistem dari sudut pandang pengguna luar (aktor). Diagram ini mengidentifikasi batasan sistem (system boundary), siapa saja yang berinteraksi dengan sistem (aktor manusia maupun sistem eksternal seperti Payment Gateway Midtrans dan WhatsApp Gateway), serta hubungan antarunsur di dalamnya. Relasi include menyatakan bahwa suatu use case dasar secara mutlak memerlukan eksekusi use case lain agar tuntas (misalnya transaksi perpanjangan online selalu mencakup verifikasi pembayaran), sedangkan relasi extend menyatakan fungsionalitas tambahan yang hanya dijalankan pada kondisi atau pemicu tertentu (Object Management Group, 2017). Simbol-simbol use case diagram disajikan pada Tabel 2.x.
+
+Tabel 2.x Simbol Use Case Diagram
++-------------------+--------------------+---------------------------------------------------------------+
+| Simbol            | Nama Simbol        | Keterangan                                                    |
++-------------------+--------------------+---------------------------------------------------------------+
+| (Gambar Aktor)    | Aktor (Actor)      | Entitas manusia atau sistem eksternal yang berinteraksi       |
+|                   |                    | langsung dengan sistem perangkat lunak.                       |
++-------------------+--------------------+---------------------------------------------------------------+
+| (Bentuk Elips)    | Use Case           | Deskripsi urutan aksi atau layanan yang dilakukan sistem      |
+|                   |                    | untuk menghasilkan nilai terukur bagi aktor.                  |
++-------------------+--------------------+---------------------------------------------------------------+
+| (Garis Lurus)     | Asosiasi           | Jalur komunikasi yang menghubungkan aktor dengan use case     |
+|                   | (Association)      | yang dapat dijalankannya.                                     |
++-------------------+--------------------+---------------------------------------------------------------+
+| (Panah Putus-putus| Include            | Relasi ketergantungan yang menunjukkan bahwa use case sumber  |
+|  + <<include>>)   |                    | selalu memanggil dan menjalankan use case tujuan.             |
++-------------------+--------------------+---------------------------------------------------------------+
+| (Panah Putus-putus| Extend             | Relasi perluasan yang menunjukkan perilaku opsional yang      |
+|  + <<extend>>)    |                    | hanya dijalankan saat kondisi spesifik terpenuhi.             |
++-------------------+--------------------+---------------------------------------------------------------+
+| (Panah Segitiga   | Generalisasi       | Hubungan pewarisan hierarki antara elemen yang bersifat umum  |
+|  Kosong)          | (Generalization)   | dengan elemen yang lebih spesifik.                            |
++-------------------+--------------------+---------------------------------------------------------------+
+| (Kotak Persegi    | Batas Sistem       | Garis batas yang memisahkan ruang lingkup use case di dalam   |
+|  Panjang)         | (System Boundary)  | sistem dengan para aktor di lingkungan luar sistem.           |
++-------------------+--------------------+---------------------------------------------------------------+
+Sumber: diadaptasi dari Object Management Group (2017)
+
+Activity diagram menggambarkan aliran kerja (workflow) atau alur aktivitas operasional sistem secara prosedural, mulai dari kondisi awal (initial node), rangkaian tindakan atau aksi (action state), percabangan kondisi keputusan (decision node), penggabungan alur (merge node), hingga penyelesaian akhir (activity final node). Pada penelitian platform WARGYM, activity diagram dilengkapi dengan pembagian jalur peran (swimlane/partition) secara vertikal. Penggunaan swimlane bertujuan memperjelas pembagian tanggung jawab terhadap siapa yang mengeksekusi setiap langkah pekerjaan, baik dilakukan oleh pengguna (Kasir, Admin, Member), antarmuka web/mobile, sistem backend Laravel, maupun sistem eksternal (Midtrans dan WhatsApp Gateway) pada proses operasional seperti alur kasir POS, check-in QR Code, dan transaksi daring. Simbol-simbol activity diagram disajikan pada Tabel 2.y.
+
+Tabel 2.y Simbol Activity Diagram
++-------------------+--------------------+---------------------------------------------------------------+
+| Simbol            | Nama Simbol        | Keterangan                                                    |
++-------------------+--------------------+---------------------------------------------------------------+
+| (Lingkaran Padat) | Titik Awal         | Menandai status awal dimulainya suatu aliran aktivitas.       |
+|                   | (Initial Node)     |                                                               |
++-------------------+--------------------+---------------------------------------------------------------+
+| (Lingkaran Ganda  | Titik Akhir        | Menandai penghentian seluruh aliran aktivitas dalam diagram.   |
+|  Titik Padat)     | (Activity Final)   |                                                               |
++-------------------+--------------------+---------------------------------------------------------------+
+| (Persegi Sudut    | Aksi               | Mewakili suatu langkah tugas, komputasi, atau proses kerja    |
+|  Tumpul)          | (Action State)     | yang dieksekusi oleh pelaku atau sistem.                      |
++-------------------+--------------------+---------------------------------------------------------------+
+| (Bentuk Belah     | Keputusan / Gabung | Percabangan alur berdasarkan pengujian kondisi logika (if/else)|
+|  Ketupat)         | (Decision / Merge) | atau penggabungan kembali beberapa jalur cabang alternatif.   |
++-------------------+--------------------+---------------------------------------------------------------+
+| (Garis Tebal      | Fork / Join        | Fork memecah satu aliran menjadi beberapa aktivitas paralel;  |
+|  Horizontal)      |                    | Join menyatukan kembali aktivitas-aktivitas paralel tersebut. |
++-------------------+--------------------+---------------------------------------------------------------+
+| (Garis Berpanah)  | Alur Kendali       | Menunjukkan arah urutan eksekusi dari satu aktivitas ke       |
+|                   | (Control Flow)     | aktivitas berikutnya.                                         |
++-------------------+--------------------+---------------------------------------------------------------+
+| (Kolom Jalur      | Swimlane           | Partisi vertikal atau horizontal untuk mengelompokkan aksi    |
+|  Vertikal)        | (Partition)        | berdasarkan aktor atau unit sistem yang bertanggung jawab.    |
++-------------------+--------------------+---------------------------------------------------------------+
+Sumber: diadaptasi dari Object Management Group (2017)

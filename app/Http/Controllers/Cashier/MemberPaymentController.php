@@ -92,7 +92,7 @@ class MemberPaymentController extends Controller
         }
 
         $plan = MembershipPlan::where('duration_months', 1)->first();
-        $membershipAmount = $plan?->price ?? 90000;
+        $membershipAmount = $plan?->price ?? 80000;
         $paidAmount       = $validated['payment_method'] === 'qris'
             ? $membershipAmount
             : (int) ($validated['paid_amount'] ?? 0);
